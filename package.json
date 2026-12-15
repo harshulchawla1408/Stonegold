@@ -1,7 +1,6 @@
 {
   "name": "stonegold-electricals",
   "private": true,
-  "sideEffects": false,
   "type": "module",
   "scripts": {
     "dev": "vite dev",
