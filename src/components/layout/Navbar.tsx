@@ -7,6 +7,7 @@ import { Container } from "@/components/common/Container";
 import { Magnetic } from "@/components/common/Magnetic";
 import { Button } from "@/components/ui/button";
 import { mainNav } from "@/config/site";
+import { trackRequestQuoteClick } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 import { MegaMenu } from "./MegaMenu";
 import { MobileNav } from "./MobileNav";
@@ -44,8 +45,8 @@ export function Navbar() {
       )}
       onMouseLeave={() => setMegaOpen(false)}
     >
-      <Container className="flex h-18 items-center justify-between gap-2 py-3 sm:gap-6">
-        <Logo className="min-w-0" />
+      <Container className="flex h-18 items-center justify-between gap-2 sm:gap-6">
+        <Logo variant="header" scrolled={scrolled || megaOpen} className="min-w-0 self-start" />
         <nav aria-label="Main" className="hidden items-center gap-8 lg:flex">
           <button
             type="button"
@@ -65,10 +66,10 @@ export function Navbar() {
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          <Link to="/contact" aria-label="Request a Quote" className="inline-flex min-h-11 items-center border border-primary bg-primary px-3 text-xs font-semibold text-primary-foreground sm:hidden">Quote <span className="sr-only">request</span></Link>
+          <Link to="/contact" aria-label="Request a Quote" onClick={() => trackRequestQuoteClick("navbar_mobile")} className="inline-flex min-h-11 items-center border border-primary bg-primary px-3 text-xs font-semibold text-primary-foreground sm:hidden">Quote <span className="sr-only">request</span></Link>
           <Magnetic className="hidden sm:inline-flex">
             <Button asChild variant="brand">
-              <Link to="/contact">Request a Quote</Link>
+              <Link to="/contact" onClick={() => trackRequestQuoteClick("navbar_desktop")}>Request a Quote</Link>
             </Button>
           </Magnetic>
           <button type="button" className="grid size-11 cursor-pointer place-items-center lg:hidden" aria-label="Open menu" aria-haspopup="dialog" aria-expanded={mobileOpen} onClick={() => setMobileOpen(true)}>

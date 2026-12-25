@@ -9,10 +9,18 @@ import { SectionDivider } from "@/components/home/SectionDivider";
 import { Solutions } from "@/components/home/Solutions";
 import { ValueStrip } from "@/components/home/ValueStrip";
 import { WhyStonegold } from "@/components/home/WhyStonegold";
-import { pageHead } from "@/lib/seo";
+import { pageHead, websiteJsonLd } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
-  head: () => pageHead("Powering Tomorrow. Today.", "Stonegold Electricals: flame retardant FR and FR-LSH wires and cables, digital voltage stabilizers and LED lighting."),
+  head: () =>
+    pageHead(
+      "SG Stonegold | Electrical Wires, Cables & LED Lighting",
+      "Explore SG Stonegold electrical wires, FR-LSH copper wires, digital AC stabilizers, LED flood lights and ultra slim downlights. Discover our product range.",
+      {
+        path: "/",
+        jsonLd: [websiteJsonLd()],
+      },
+    ),
   component: Index,
 });
 

@@ -12,12 +12,13 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as BecomeADealerRouteImport } from './routes/become-a-dealer'
-import { Route as BlogRouteImport } from './routes/blog'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as QualitySafetyRouteImport } from './routes/quality-safety'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as WarrantyRouteImport } from './routes/warranty'
+import { Route as BlogIndexRouteImport } from './routes/blog/index'
+import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
 import { Route as CategoriesIndexRouteImport } from './routes/categories/index'
 import { Route as CategoriesCategoryIdRouteImport } from './routes/categories/$categoryId'
 import { Route as ProductsIndexRouteImport } from './routes/products/index'
@@ -36,11 +37,6 @@ const AboutRoute = AboutRouteImport.update({
 const BecomeADealerRoute = BecomeADealerRouteImport.update({
   id: '/become-a-dealer',
   path: '/become-a-dealer',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BlogRoute = BlogRouteImport.update({
-  id: '/blog',
-  path: '/blog',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -68,6 +64,16 @@ const WarrantyRoute = WarrantyRouteImport.update({
   path: '/warranty',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlogIndexRoute = BlogIndexRouteImport.update({
+  id: '/blog/',
+  path: '/blog/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogSlugRoute = BlogSlugRouteImport.update({
+  id: '/blog/$slug',
+  path: '/blog/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CategoriesIndexRoute = CategoriesIndexRouteImport.update({
   id: '/categories/',
   path: '/categories/',
@@ -93,14 +99,15 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/become-a-dealer': typeof BecomeADealerRoute
-  '/blog': typeof BlogRoute
   '/contact': typeof ContactRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/quality-safety': typeof QualitySafetyRoute
   '/terms': typeof TermsRoute
   '/warranty': typeof WarrantyRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/categories/$categoryId': typeof CategoriesCategoryIdRoute
   '/products/$slug': typeof ProductsSlugRoute
+  '/blog/': typeof BlogIndexRoute
   '/categories/': typeof CategoriesIndexRoute
   '/products/': typeof ProductsIndexRoute
 }
@@ -108,14 +115,15 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/become-a-dealer': typeof BecomeADealerRoute
-  '/blog': typeof BlogRoute
   '/contact': typeof ContactRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/quality-safety': typeof QualitySafetyRoute
   '/terms': typeof TermsRoute
   '/warranty': typeof WarrantyRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/categories/$categoryId': typeof CategoriesCategoryIdRoute
   '/products/$slug': typeof ProductsSlugRoute
+  '/blog': typeof BlogIndexRoute
   '/categories': typeof CategoriesIndexRoute
   '/products': typeof ProductsIndexRoute
 }
@@ -124,14 +132,15 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/become-a-dealer': typeof BecomeADealerRoute
-  '/blog': typeof BlogRoute
   '/contact': typeof ContactRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/quality-safety': typeof QualitySafetyRoute
   '/terms': typeof TermsRoute
   '/warranty': typeof WarrantyRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/categories/$categoryId': typeof CategoriesCategoryIdRoute
   '/products/$slug': typeof ProductsSlugRoute
+  '/blog/': typeof BlogIndexRoute
   '/categories/': typeof CategoriesIndexRoute
   '/products/': typeof ProductsIndexRoute
 }
@@ -141,14 +150,15 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/become-a-dealer'
-    | '/blog'
     | '/contact'
     | '/privacy-policy'
     | '/quality-safety'
     | '/terms'
     | '/warranty'
+    | '/blog/$slug'
     | '/categories/$categoryId'
     | '/products/$slug'
+    | '/blog/'
     | '/categories/'
     | '/products/'
   fileRoutesByTo: FileRoutesByTo
@@ -156,14 +166,15 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/become-a-dealer'
-    | '/blog'
     | '/contact'
     | '/privacy-policy'
     | '/quality-safety'
     | '/terms'
     | '/warranty'
+    | '/blog/$slug'
     | '/categories/$categoryId'
     | '/products/$slug'
+    | '/blog'
     | '/categories'
     | '/products'
   id:
@@ -171,14 +182,15 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/become-a-dealer'
-    | '/blog'
     | '/contact'
     | '/privacy-policy'
     | '/quality-safety'
     | '/terms'
     | '/warranty'
+    | '/blog/$slug'
     | '/categories/$categoryId'
     | '/products/$slug'
+    | '/blog/'
     | '/categories/'
     | '/products/'
   fileRoutesById: FileRoutesById
@@ -187,14 +199,15 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   BecomeADealerRoute: typeof BecomeADealerRoute
-  BlogRoute: typeof BlogRoute
   ContactRoute: typeof ContactRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   QualitySafetyRoute: typeof QualitySafetyRoute
   TermsRoute: typeof TermsRoute
   WarrantyRoute: typeof WarrantyRoute
+  BlogSlugRoute: typeof BlogSlugRoute
   CategoriesCategoryIdRoute: typeof CategoriesCategoryIdRoute
   ProductsSlugRoute: typeof ProductsSlugRoute
+  BlogIndexRoute: typeof BlogIndexRoute
   CategoriesIndexRoute: typeof CategoriesIndexRoute
   ProductsIndexRoute: typeof ProductsIndexRoute
 }
@@ -220,13 +233,6 @@ declare module '@tanstack/react-router' {
       path: '/become-a-dealer'
       fullPath: '/become-a-dealer'
       preLoaderRoute: typeof BecomeADealerRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog': {
-      id: '/blog'
-      path: '/blog'
-      fullPath: '/blog'
-      preLoaderRoute: typeof BlogRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -264,6 +270,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WarrantyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/': {
+      id: '/blog/'
+      path: '/blog'
+      fullPath: '/blog/'
+      preLoaderRoute: typeof BlogIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/$slug': {
+      id: '/blog/$slug'
+      path: '/blog/$slug'
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof BlogSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/categories/': {
       id: '/categories/'
       path: '/categories'
@@ -299,14 +319,15 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   BecomeADealerRoute: BecomeADealerRoute,
-  BlogRoute: BlogRoute,
   ContactRoute: ContactRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
   QualitySafetyRoute: QualitySafetyRoute,
   TermsRoute: TermsRoute,
   WarrantyRoute: WarrantyRoute,
+  BlogSlugRoute: BlogSlugRoute,
   CategoriesCategoryIdRoute: CategoriesCategoryIdRoute,
   ProductsSlugRoute: ProductsSlugRoute,
+  BlogIndexRoute: BlogIndexRoute,
   CategoriesIndexRoute: CategoriesIndexRoute,
   ProductsIndexRoute: ProductsIndexRoute,
 }

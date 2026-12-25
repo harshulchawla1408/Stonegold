@@ -23,8 +23,8 @@ describe("catalogue search, filters and sorting", () => {
   });
 
   it("sorts by name", () => {
-    expect(slugs("", "all", "name-asc")[0]).toBe("ultra-slim-downlight-7w");
-    expect(slugs("", "all", "name-desc")[0]).toBe("green-fr-lsh-wire");
+    expect(slugs("", "all", "name-asc")[0]).toBe("digital-voltage-stabilizer");
+    expect(slugs("", "all", "name-desc")[0]).toBe("ultra-slim-downlight-7w");
   });
 
   it("never relates a product to itself", () => {

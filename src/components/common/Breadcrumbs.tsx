@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 
 export interface Crumb {
   label: string;
-  to?: "/" | "/products" | "/categories";
+  to?: "/" | "/products" | "/categories" | "/blog";
   categoryId?: CategoryId;
 }
 

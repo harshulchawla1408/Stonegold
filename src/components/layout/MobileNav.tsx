@@ -4,6 +4,7 @@ import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "
 import { Button } from "@/components/ui/button";
 import { mainNav } from "@/config/site";
 import { categories } from "@/data/products";
+import { trackRequestQuoteClick } from "@/lib/analytics";
 
 /** Full-screen navigation for phones and tablets. */
 export function MobileNav({ open, onOpenChange }: { open: boolean; onOpenChange: (o: boolean) => void }) {
@@ -38,7 +39,15 @@ export function MobileNav({ open, onOpenChange }: { open: boolean; onOpenChange:
         </nav>
         <div className="hairline-dark shrink-0 border-t bg-carbon px-6 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
           <Button asChild variant="brand" size="lg" className="w-full">
-            <Link to="/contact" onClick={close}>Request a Quote <ArrowUpRight /></Link>
+            <Link
+              to="/contact"
+              onClick={() => {
+                trackRequestQuoteClick("mobile_nav_footer");
+                close();
+              }}
+            >
+              Request a Quote <ArrowUpRight />
+            </Link>
           </Button>
         </div>
       </SheetContent>

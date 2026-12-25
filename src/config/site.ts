@@ -1,24 +1,71 @@
-/** Central site configuration: brand identity, contact details and navigation. */
-interface SiteConfiguration {
+/** Central site & brand configuration: SG Stonegold (Stonegold Electricals). */
+
+function readEnv(key: string): string {
+  const value = import.meta.env[key];
+  return typeof value === "string" ? value.trim() : "";
+}
+
+function normalizeSiteUrl(raw: string): string {
+  if (!raw) return "https://stonegold.in";
+  return raw.replace(/\/+$/, "");
+}
+
+export interface SiteConfiguration {
   name: string;
+  alternateName: string;
   shortName: string;
+  copyrightYear: number;
+  url: string;
   tagline: string;
   description: string;
-  contact: { phone: string; whatsapp: string; email: string; address: string };
+  contact: {
+    phone: string;
+    phoneHref: string;
+    whatsapp: string;
+    email: string;
+    emailHref: string;
+    address: string;
+  };
   social: { instagram: string };
+  analytics: {
+    gtmId: string;
+    ga4MeasurementId: string;
+  };
+  verification: {
+    google: string;
+    bing: string;
+    indexNowKey: string;
+  };
 }
 
 export const siteConfig: SiteConfiguration = {
-  name: "Stonegold Electricals",
+  name: "SG Stonegold",
+  alternateName: "Stonegold Electricals",
   shortName: "SG Stonegold",
+  copyrightYear: 2026,
+  url: normalizeSiteUrl(readEnv("VITE_SITE_URL")),
   tagline: "Wires & cables engineered for safety.",
   description:
-    "Discover Stonegold Electricals: FR and FR-LSH wires and cables, voltage stabilizers and LED lighting.",
-  // Populate verified business details before developing the contact page.
-  // whatsapp: full number with country code, digits only (e.g. 91XXXXXXXXXX).
-  contact: { phone: "", whatsapp: "917814272742", email: "", address: "" },
+    "Explore SG Stonegold electrical wires, FR-LSH copper wires, digital AC stabilizers, LED flood lights and ultra slim downlights. Discover our product range.",
+  contact: {
+    phone: "+91 72720 89000",
+    phoneHref: "tel:+917272089000",
+    whatsapp: "917272089000",
+    email: "stonegold9000@gmail.com",
+    emailHref: "mailto:stonegold9000@gmail.com",
+    address: "Nabha, Punjab, India",
+  },
   social: {
     instagram: "https://www.instagram.com/stonegold_electricals/",
+  },
+  analytics: {
+    gtmId: readEnv("VITE_GTM_ID"),
+    ga4MeasurementId: readEnv("VITE_GA4_MEASUREMENT_ID"),
+  },
+  verification: {
+    google: readEnv("VITE_GOOGLE_SITE_VERIFICATION"),
+    bing: readEnv("VITE_BING_SITE_VERIFICATION"),
+    indexNowKey: readEnv("VITE_INDEXNOW_KEY"),
   },
 };
 

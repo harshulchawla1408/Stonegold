@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite dev",
-    "build": "vite build",
+    "build": "vite build && node scripts/prerender-and-sitemap.mjs --ssr-sitemap-only",
     "build:dev": "vite build --mode development",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
@@ -12,7 +12,7 @@
     "format": "prettier --write .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "build:static": "vite build --config vite.static.config.ts && node -e \"require('node:fs').copyFileSync('static/.htaccess','dist-static/.htaccess')\"",
+    "build:static": "vite build --config vite.static.config.ts && node scripts/prerender-and-sitemap.mjs && node -e \"require('node:fs').copyFileSync('static/.htaccess','dist-static/.htaccess')\"",
     "preview:static": "vite preview --config vite.static.config.ts"
   },
   "overrides": {

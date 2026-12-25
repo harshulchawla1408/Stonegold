@@ -4,7 +4,7 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { tanstackRouter } from "@tanstack/router-plugin/vite";
 
-/** Client-only static deployment build (e.g., Apache/LiteSpeed or static CDNs). */
+/** Client-only static deployment build (Nginx / Apache / static CDNs) + prerendering support. */
 export default defineConfig({
   define: { "import.meta.env.VITE_STATIC": JSON.stringify("true") },
   root: resolve("static"),
@@ -21,5 +21,9 @@ export default defineConfig({
     react(),
     tailwindcss(),
   ],
-  build: { outDir: resolve("dist-static"), emptyOutDir: true },
+  build: {
+    outDir: resolve("dist-static"),
+    emptyOutDir: true,
+    manifest: true,
+  },
 });

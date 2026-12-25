@@ -29,10 +29,10 @@ interface Scene {
 }
 
 const slides: Scene[] = [
-  { slug: "fr-multistrand-wire", name: "FR Multistrand Wire", shortName: "FR Wire", eyebrow: "Stonegold Electricals · Wires & Cables", note: "Flame retardant · 1100 V", lines: ["Powering", "Tomorrow.", "Today."], description: "Wires and cables at the heart of every connection. Discover our flagship FR multistrand copper wire.", cta: "Explore FR Wire", layout: "center", accent: "accent-red", ghost: "FR" },
+  { slug: "fr-multistrand-wire", name: "FR Multistrand Wire", shortName: "FR Wire", eyebrow: "SG Stonegold · Wires & Cables", note: "Flame retardant · 1100 V", lines: ["Powering", "Tomorrow.", "Today."], description: "Wires and cables at the heart of every connection. Discover our flagship FR multistrand copper wire.", cta: "Explore FR Wire", layout: "center", accent: "accent-red", ghost: "FR" },
   { slug: "green-fr-lsh-wire", name: "Green+ FR-LSH Wire", shortName: "Green+", eyebrow: "Green+ Series · FR-LSH", note: "Low smoke halogen", lines: ["Copper.", "Protection.", "Green+."], description: "The Green+ Series. Multistrand copper meets flame retardant, low smoke halogen insulation.", cta: "Discover Green+", layout: "low", accent: "accent-green", ghost: "LSH" },
   { slug: "digital-voltage-stabilizer", name: "Digital Voltage Stabilizer", shortName: "Stabilizer", eyebrow: "Power Protection", note: "For inverter & regular AC", lines: ["Power.", "Protected."], description: "Digital voltage stabilization, specially designed for inverter and regular air conditioners.", cta: "Explore Stabilizer", layout: "top", accent: "accent-silver", ghost: "AC" },
-  { slug: "glanz-flood-light-50w", name: "GLANZ Flood Light", shortName: "GLANZ", eyebrow: "GLANZ · Outdoor Lighting", note: "IP66 proof · 50 W", lines: ["Brilliance.", "Beyond", "Boundaries."], description: "Meet the GLANZ 50W LED Flood Light. A focused expression of Stonegold outdoor lighting.", cta: "Explore GLANZ", layout: "wide", accent: "accent-white", ghost: "50W" },
+  { slug: "glanz-flood-light-50w", name: "GLANZ Flood Light", shortName: "GLANZ", eyebrow: "GLANZ · Outdoor Lighting", note: "IP66 proof · 50 W", lines: ["Brilliance.", "Beyond", "Boundaries."], description: "Meet the GLANZ 50W LED Flood Light. A focused expression of SG Stonegold outdoor lighting.", cta: "Explore GLANZ", layout: "wide", accent: "accent-white", ghost: "50W" },
 ];
 
 const copyLayout: Record<SceneLayout, string> = {
@@ -98,7 +98,7 @@ export function HomeHero() {
   const wide = current.layout === "wide";
 
   return (
-    <section ref={section} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} aria-label="Stonegold product showcase" className={cn("cinematic-hero relative isolate flex flex-col overflow-hidden bg-carbon pt-18 text-primary-foreground", current.accent)}>
+    <section ref={section} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} aria-label="SG Stonegold product showcase" className={cn("cinematic-hero relative isolate flex flex-col overflow-hidden bg-carbon pt-18 text-primary-foreground", current.accent)}>
       <div className="absolute inset-0 -z-10">
         {slides.map((slide, i) => {
           const media = showcaseMedia[slide.slug];

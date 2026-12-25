@@ -1,38 +1,40 @@
+import { Check } from "lucide-react";
 import { Container } from "@/components/common/Container";
+import { ProductPoster } from "@/components/common/ProductPoster";
 import { Reveal } from "@/components/common/Reveal";
 import type { ProductStory as Story } from "@/data/products";
-import { cn } from "@/lib/utils";
 
-/** Cinematic dark storytelling section for flagship wire products. */
+/** Editorial split-screen showcase featuring each product's third construction/detail poster. */
 export function ProductStory({ story }: { story: Story }) {
   return (
     <section className="overflow-hidden bg-carbon py-20 text-primary-foreground sm:py-28">
       <Container>
-        <Reveal className="max-w-2xl">
-          <p className="eyebrow text-silver">{story.eyebrow}</p>
-          <h2 className="mt-6 text-4xl font-extrabold leading-[1.05] sm:text-5xl">{story.title}</h2>
-          <p className="mt-5 text-base leading-relaxed text-silver sm:text-lg">{story.intro}</p>
+        <Reveal className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+          <div className="lg:col-span-6">
+            <div className="mx-auto aspect-[4/5] max-w-lg overflow-hidden">
+              <ProductPoster poster={story.poster} alt={story.alt} variant="display" />
+            </div>
+          </div>
+          <div className="lg:col-span-6">
+            <p className="eyebrow text-silver">{story.eyebrow}</p>
+            <h2 className="mt-5 text-3xl font-extrabold leading-[1.06] sm:text-5xl">
+              {story.title}
+            </h2>
+            <div className="copper-line mt-6 w-20" />
+            <p className="mt-6 text-base leading-relaxed text-silver sm:text-lg">{story.intro}</p>
+            <ul className="mt-8 space-y-3">
+              {story.highlights.map((item) => (
+                <li
+                  key={item}
+                  className="hairline-dark flex items-start gap-3 border-t py-3 text-sm text-silver last:border-b"
+                >
+                  <Check className="mt-0.5 size-4 shrink-0 text-primary" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </Reveal>
-        <ol className="mt-16 space-y-16 sm:space-y-24">
-          {story.chapters.map((chapter, i) => (
-            <li key={chapter.title}>
-              <Reveal className="grid items-center gap-8 lg:grid-cols-12 lg:gap-14">
-                <img
-                  src={chapter.image}
-                  alt={chapter.alt}
-                  loading="lazy"
-                  className={cn("aspect-[16/10] w-full object-cover lg:col-span-7", i % 2 === 1 && "lg:order-2")}
-                />
-                <div className="lg:col-span-5">
-                  <p className="font-display text-sm font-semibold tabular-nums text-copper">0{i + 1}</p>
-                  <h3 className="mt-3 text-2xl font-bold sm:text-3xl">{chapter.title}</h3>
-                  <div className="copper-line mt-5 w-16" />
-                  <p className="mt-5 text-base leading-relaxed text-silver">{chapter.text}</p>
-                </div>
-              </Reveal>
-            </li>
-          ))}
-        </ol>
       </Container>
     </section>
   );

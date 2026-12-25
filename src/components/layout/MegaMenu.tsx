@@ -11,7 +11,7 @@ export function MegaMenu({ onNavigate }: { onNavigate: () => void }) {
   const featured = products.filter((p) => p.featured);
 
   return (
-    <div className="grid gap-10 py-9 md:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]">
+    <div className="grid gap-10 pb-9 pt-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]">
       <div>
         <p className="eyebrow mb-4 text-muted-foreground">Categories</p>
         <ul>
